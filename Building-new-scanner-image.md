@@ -3,6 +3,7 @@ To build a new scanner image:
 - Install podman
 - clone this repository
 - `cd /pipelines/scanning/images/scanner`
+- Edit build-local.sh and change the LABEL accordingly.
 - `./build-local.sh`
 - The output image is: `icp4apps/scanner:latest`
 - Determine a new tag for a new release, for example,  `1.3.5-rc1`
@@ -14,3 +15,8 @@ To build a new scanner image:
   podman push icp4apps/scanner:1.3.5-rc1
   ```
 - Create a new release `1.3.5-rc1`
+
+## Build issues
+
+Resolved Build issues:
+- This solution was hand patched when building icp4apps/scanner:1.3.5: https://access.redhat.com/solutions/6079011. It's not expected to be needed for a future version of UBI image.
